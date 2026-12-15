@@ -1,0 +1,2309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Pranshu &amp; Akshita | Wedding Invitation</title>
+    <meta
+      name="description"
+      content="Pranshu and Akshita joyfully invite you to their wedding on 18 January 2027 at Vedanta Farms, Ghaziabad."
+    />
+    <meta name="theme-color" content="#5a0f1a" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Pranshu &amp; Akshita | Wedding Invitation"
+    />
+    <meta
+      property="og:description"
+      content="18 January 2027 · Vedanta Farms, Ghaziabad"
+    />
+    <meta property="og:image" content="images/og-1200x630.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Cormorant+SC:wght@400;500;600;700&family=Pinyon+Script&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #fce4c4;
+        --cream-2: #fff1dc;
+        --peach: #f8cba4;
+        --blush: #f4d3cc;
+        --maroon: #5e1a24;
+        --maroon-soft: #7a2b35;
+        --gold: #b8893a;
+        --gold-soft: #d9b66e;
+        --green: #6b8f5a;
+        --red: #b4382f;
+        --marigold: #e8a317;
+        --f-name: "Cormorant Garamond", serif;
+        --f-script: "Pinyon Script", cursive;
+        --f-label: "Cormorant SC", "Cormorant Garamond", serif;
+        --f-body: "Cormorant Garamond", serif;
+        --f-dev: "Noto Serif Devanagari", serif;
+        --sat: env(safe-area-inset-top, 0px);
+        --sab: env(safe-area-inset-bottom, 0px);
+        /* groom theme */
+        --mar: #5a0f1a;
+        --mar-d: #34070f;
+        --g: #d9a032;
+        --g-l: #f0cf86;
+        --cr: #f8e7c6;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        font-family: var(--f-body);
+        font-size: 19px;
+        font-weight: 500;
+        line-height: 1.55;
+        color: var(--cr);
+        background: #24040a;
+        -webkit-font-smoothing: antialiased;
+      }
+      body.locked {
+        overflow: hidden;
+        height: 100vh;
+      }
+      a {
+        color: inherit;
+      }
+      .dev {
+        font-family: var(--f-dev);
+        line-height: 1.9;
+      }
+      .ph {
+        outline: 1px dashed rgba(240, 207, 134, 0.7);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      /* the page itself: maroon block-print background (the sparkle at the right edge of the tile is cropped out) */
+      .page {
+        max-width: 480px;
+        margin: 0 auto;
+        position: relative;
+        overflow: hidden;
+        background: #5a0f1a url(images/main_background.png) left top / 112% auto
+          repeat-y;
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+      }
+
+      /* sections + image slots */
+      .sec {
+        position: relative;
+        padding: 72px 26px;
+        text-align: center;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .pg {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .bg {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background: linear-gradient(
+          180deg,
+          var(--cream-2),
+          var(--blush) 55%,
+          var(--peach)
+        );
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        will-change: transform;
+      }
+      .scrim {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 85% 70% at 50% 50%,
+          rgba(255, 243, 225, 0.72),
+          rgba(255, 243, 225, 0.3) 62%,
+          transparent 100%
+        );
+      }
+      .in {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ---------- 0. opener (full-screen envelope) ---------- */
+      #opener {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        overflow: hidden;
+        transition: opacity 1s ease;
+        background: linear-gradient(170deg, #ffe9d2, #f7c9a6 60%, #f2bfa9);
+        --W: min(100vw, 480px);
+        --H: min(calc(var(--W) * 1.3), 64svh);
+      }
+      #opener .bg {
+        z-index: 0;
+      }
+      #opener.gone {
+        opacity: 0;
+        pointer-events: none;
+      }
+      [data-slot] {
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+      .env-wrap {
+        position: absolute;
+        left: 50%;
+        top: 54%;
+        width: var(--W);
+        height: var(--H);
+        transform: translate(-50%, -50%);
+        z-index: 2;
+      }
+      .env {
+        position: absolute;
+        inset: 0;
+        perspective: 1400px;
+      }
+      .env > * {
+        position: absolute;
+      }
+      .env-back {
+        inset: 0;
+        z-index: 0;
+        background: #ebc9a8 center/cover;
+        box-shadow: 0 26px 50px rgba(94, 26, 36, 0.38);
+      }
+      .env-card {
+        left: 50%;
+        top: 14%;
+        width: calc(var(--H) * 0.46);
+        aspect-ratio: 3/4;
+        margin-left: calc(var(--H) * -0.23);
+        z-index: 1;
+        border-radius: 4px;
+        box-shadow: 0 6px 18px rgba(94, 26, 36, 0.28);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        padding-top: calc(var(--H) * 0.115);
+        transition: transform 1.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .env-card .dev {
+        font-size: calc(var(--H) * 0.032);
+        color: var(--maroon);
+        font-weight: 700;
+      }
+      .env-card .ec-n {
+        font-family: var(--f-script);
+        font-size: calc(var(--H) * 0.062);
+        line-height: 1.12;
+        color: var(--maroon);
+        margin-top: calc(var(--H) * 0.02);
+        -webkit-text-stroke: 0.4px var(--maroon);
+      }
+      .env-card .ec-a {
+        font-family: var(--f-script);
+        font-size: calc(var(--H) * 0.045);
+        color: var(--gold);
+        line-height: 1;
+      }
+      .env-card .ec-s {
+        font-family: var(--f-label);
+        font-size: calc(var(--H) * 0.02);
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #8f6420;
+        font-weight: 700;
+        margin-top: calc(var(--H) * 0.025);
+      }
+      .env-front,
+      .flap {
+        background: #f0c9aa url(images/env-paper.webp) center/cover no-repeat;
+      }
+      .env-front {
+        inset: 0;
+        z-index: 2;
+        clip-path: polygon(0 40%, 50% 62%, 100% 40%, 100% 100%, 0 100%);
+      }
+      .env-front svg,
+      .flap svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .env-front .corner {
+        position: absolute;
+        bottom: 3.5%;
+        width: calc(var(--H) * 0.15);
+        height: auto;
+        opacity: 0.95;
+      }
+      .env-front .corner.l {
+        left: 3.5%;
+      }
+      .env-front .corner.r {
+        right: 3.5%;
+        transform: scaleX(-1);
+      }
+      .flap {
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 62%;
+        z-index: 4;
+        transform-origin: top center;
+        clip-path: polygon(0 0, 100% 0, 100% 64.5%, 50% 100%, 0 64.5%);
+        transition:
+          transform 1.5s cubic-bezier(0.5, 0, 0.2, 1),
+          z-index 0s 0.7s,
+          opacity 0.9s;
+      }
+      .seal {
+        position: absolute;
+        left: 50%;
+        top: 62%;
+        width: 92px;
+        height: 92px;
+        margin: -46px 0 0 -46px;
+        border-radius: 50%;
+        z-index: 6;
+        border: 0;
+        cursor: pointer;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #d4574a,
+          var(--red) 55%,
+          #7e2019
+        );
+        color: #ffe9b8;
+        box-shadow:
+          0 5px 12px rgba(94, 26, 36, 0.5),
+          inset 0 0 0 4px rgba(255, 220, 150, 0.3),
+          inset 0 0 0 5px rgba(126, 32, 25, 0.5);
+        animation: beat 1.4s ease-in-out infinite;
+        display: grid;
+        place-items: center;
+        -webkit-tap-highlight-color: transparent;
+        font-family: var(--f-script);
+        font-style: normal;
+        font-weight: 400;
+        font-size: 2rem;
+        letter-spacing: 0.02em;
+        line-height: 1;
+        text-shadow: 0 1px 2px rgba(60, 10, 10, 0.6);
+      }
+      .seal::before {
+        content: "";
+        position: absolute;
+        inset: 7px;
+        border-radius: 50%;
+        border: 1.5px dashed rgba(255, 224, 160, 0.75);
+        box-shadow:
+          inset 0 2px 5px rgba(60, 10, 10, 0.45),
+          0 1px 0 rgba(255, 220, 150, 0.25);
+        pointer-events: none;
+      }
+      .seal::after {
+        content: "";
+        position: absolute;
+        inset: -3px;
+        border-radius: 50%;
+        border: 2px solid rgba(180, 56, 47, 0.6);
+        animation: ring 1.4s ease-out infinite;
+        pointer-events: none;
+      }
+      .seal span {
+        display: block;
+        transform: translateY(-1px);
+      }
+      .seal i {
+        font-style: normal;
+        font-size: 1rem;
+        color: #f8ce86;
+        margin: 0 1px;
+      }
+      .seal:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 4px;
+      }
+      @keyframes beat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        12% {
+          transform: scale(1.17);
+        }
+        24% {
+          transform: scale(1);
+        }
+        38% {
+          transform: scale(1.11);
+        }
+        54% {
+          transform: scale(1);
+        }
+      }
+      @keyframes ring {
+        0% {
+          transform: scale(1);
+          opacity: 0.85;
+        }
+        12% {
+          transform: scale(1);
+          opacity: 0.85;
+        }
+        70% {
+          transform: scale(1.55);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1.55);
+          opacity: 0;
+        }
+      }
+      .opener-label {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(5svh + var(--sab));
+        z-index: 2;
+        text-align: center;
+        color: var(--maroon);
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-shadow: 0 1px 8px rgba(255, 240, 220, 0.9);
+        transition: opacity 0.5s;
+      }
+      .opener-label.hide {
+        opacity: 0;
+      }
+      .op-title {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(4.5svh + var(--sat, 0px));
+        z-index: 3;
+        text-align: center;
+        padding: 0 18px;
+        color: var(--maroon);
+        transition: opacity 0.6s ease;
+        pointer-events: none;
+      }
+      .op-title.hide {
+        opacity: 0;
+      }
+      .op-title .ot-n {
+        display: inline-block;
+        font-family: var(--f-script);
+        font-size: clamp(2.1rem, 9.5vw, 3rem);
+        line-height: 1.12;
+        -webkit-text-stroke: 0.5px var(--maroon);
+        text-shadow: 0 1px 10px rgba(255, 236, 214, 0.85);
+      }
+      .op-title .ot-a {
+        display: inline-block;
+        font-family: var(--f-script);
+        font-size: clamp(1.8rem, 8vw, 2.4rem);
+        color: #9a6a1e;
+        margin: 0 0.35em;
+      }
+      .op-title .ot-s {
+        display: block;
+        margin-top: 6px;
+        font-family: var(--f-label);
+        font-weight: 700;
+        font-size: clamp(0.85rem, 3.6vw, 1.05rem);
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: #7a4a12;
+        text-shadow: 0 1px 8px rgba(255, 236, 214, 0.9);
+      }
+      .env-wrap.crack .seal {
+        animation: crack 0.6s ease forwards;
+      }
+      .env-wrap.crack .seal::after {
+        display: none;
+      }
+      @keyframes crack {
+        0% {
+          transform: scale(1);
+        }
+        25% {
+          transform: scale(1.15) rotate(-8deg);
+        }
+        50% {
+          transform: scale(1.1) rotate(7deg);
+        }
+        100% {
+          transform: scale(0.6) rotate(22deg) translateY(34px);
+          opacity: 0;
+        }
+      }
+      .env-wrap.open .flap {
+        transform: rotateX(180deg);
+        z-index: 0;
+      }
+      .env-wrap.slide .env-card {
+        transform: translateY(calc(var(--H) * -0.31));
+      }
+      .env-wrap.out .env-card {
+        z-index: 6;
+        transform: translateY(calc(var(--H) * -0.01)) scale(1.5);
+        transition: transform 1.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+      }
+      .env-wrap.out .env-back,
+      .env-wrap.out .env-front,
+      .env-wrap.out .flap {
+        opacity: 0;
+        transition: opacity 0.9s ease;
+      }
+
+      /* ---------- 1. ganesha ---------- */
+      .ganesha {
+        justify-content: space-between;
+        padding-top: calc(48px + var(--sat));
+        padding-bottom: calc(46px + var(--sab));
+      }
+      .ganesha .shri {
+        font-family: var(--f-dev);
+        font-weight: 600;
+        font-size: 1.4rem;
+        color: #f0cf86;
+        text-shadow: 0 2px 10px rgba(30, 4, 10, 0.9);
+      }
+      .mantra {
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(40, 5, 12, 0.82) 28%,
+          rgba(40, 5, 12, 0.92) 100%
+        );
+        margin: 0 -26px;
+        padding: 34px 26px 4px;
+      }
+      .mantra .dev {
+        font-size: 1.15rem;
+        color: #f8e7c6;
+        font-weight: 600;
+      }
+      .mantra .tr {
+        font-family: var(--f-name);
+        font-style: italic;
+        font-size: 1.1rem;
+        color: #ecd3a4;
+        margin-top: 10px;
+        line-height: 1.5;
+      }
+      /* Ganesha artwork: fit the full width on tall phones so the text sits below the lotus (cropped on wider screens) */
+      #p1 .bg {
+        background-color: #4f0d19;
+        background-size: 100% auto;
+        background-position: center top;
+        background-repeat: no-repeat;
+      }
+      @media (min-aspect-ratio: 9/16) {
+        #p1 .bg {
+          background-size: cover;
+          background-position: center;
+        }
+      }
+      .swipe {
+        margin-top: 16px;
+        font-size: 0.8rem;
+        letter-spacing: 0.22em;
+        color: #f0cf86;
+        animation: bob 2.4s ease-in-out infinite;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(6px);
+        }
+      }
+
+      /* ---------- shared bits ---------- */
+      .s {
+        position: relative;
+        padding: 64px 24px;
+        text-align: center;
+      }
+      .glabel {
+        font-family: var(--f-label);
+        font-size: 0.85rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--g-l);
+        font-weight: 600;
+      }
+      .gscript {
+        font-family: var(--f-script);
+        font-weight: 400;
+        font-size: 3.3rem;
+        line-height: 1.12;
+        color: var(--g-l);
+        -webkit-text-stroke: 0.4px var(--g-l);
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+      }
+      .ghead {
+        font-family: var(--f-name);
+        font-style: italic;
+        font-weight: 500;
+        font-size: 1.35rem;
+        line-height: 1.35;
+        color: var(--cr);
+      }
+      .gsub {
+        font-size: 1.05rem;
+        color: #ecd3a4;
+      }
+      .gfam {
+        font-family: var(--f-name);
+        font-style: italic;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--cr);
+        margin: 4px 0 6px;
+      }
+      .parents {
+        font-size: 1rem;
+        color: #ecd3a4;
+        margin: 2px 0 10px;
+      }
+      .parents b {
+        font-weight: 600;
+        color: var(--cr);
+      }
+      .gand {
+        font-family: var(--f-script);
+        font-size: 2.4rem;
+        color: var(--g);
+        margin: 4px 0;
+        line-height: 1.1;
+      }
+      .orn {
+        display: block;
+        margin: 14px auto;
+        width: 120px;
+        height: 14px;
+      }
+      .gbtn {
+        display: inline-block;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 1.5px solid var(--g);
+        color: var(--g-l);
+        text-decoration: none;
+        font-family: var(--f-label);
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        background: rgba(30, 5, 12, 0.35);
+        cursor: pointer;
+        line-height: 1.4;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+      .gbtn:hover,
+      .gbtn:focus-visible {
+        background: var(--g);
+        color: var(--mar-d);
+      }
+      .gbtn.solid {
+        background: var(--g);
+        color: var(--mar-d);
+      }
+      .gbtn.solid:hover {
+        background: var(--g-l);
+      }
+
+      /* blended artwork (black background drops out). Each one has its own crop so the Gemini sparkle never shows. */
+      .cimg {
+        display: block;
+        margin: 0 auto;
+        background-repeat: no-repeat;
+        mix-blend-mode: screen;
+      }
+      .cimg.strip {
+        aspect-ratio: 9.0909;
+        background-image: url(images/border_strip.png);
+        background-size: 100% auto;
+        background-position: 50% 41.18%;
+      }
+      .cimg.mono {
+        aspect-ratio: 0.95;
+        background-image: url(images/monogram.png);
+        background-size: 131.58% auto;
+        background-position: 50% 50%;
+      }
+      .cimg.elephants {
+        aspect-ratio: 2.6809;
+        background-image: url(images/elephants.png);
+        background-size: 119.05% auto;
+        background-position: 50% 50%;
+      }
+      .cimg.ghodi {
+        aspect-ratio: 0.9929;
+        background-image: url(images/ghodi.png);
+        background-size: 142.86% auto;
+        background-position: 50% 50%;
+      }
+      .cimg.jharoka {
+        aspect-ratio: 0.8494;
+        background-image: url(images/jharoka.png);
+        background-size: 106.38% auto;
+        background-position: 50% 41.18%;
+      }
+
+      /* ---------- hero (haveli) ---------- */
+      .hero {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-top: 0;
+        padding-bottom: 90px;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(58, 9, 18, 0.25) 0%,
+            rgba(58, 9, 18, 0) 22%,
+            rgba(90, 15, 26, 0.55) 40%,
+            rgba(90, 15, 26, 0.96) 58%,
+            rgba(90, 15, 26, 0.9) 84%,
+            rgba(90, 15, 26, 0) 100%
+          ),
+          url(images/haveli_at_dusk.png) 60% 0 / auto 64% no-repeat;
+      }
+      .hero .wrap {
+        padding-top: 40svh;
+      }
+
+      /* ---------- elephants ---------- */
+      .elep {
+        padding-top: 24px;
+        padding-bottom: 40px;
+      }
+      .elep .cimg {
+        width: 100%;
+      }
+      .elep .ghead {
+        margin-top: 12px;
+      }
+
+      /* ---------- jharokha ---------- */
+      .jhs {
+        padding-top: 20px;
+      }
+      .jh {
+        position: relative;
+        width: min(100%, 420px);
+        margin: 0 auto;
+      }
+      .jh .cimg {
+        width: 100%;
+      }
+      .jhtxt {
+        position: absolute;
+        left: 30%;
+        width: 40%;
+        top: 53%;
+        height: 36%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .jhtxt .glabel {
+        font-size: 0.62rem;
+        letter-spacing: 0.22em;
+      }
+      .jhtxt .jd {
+        font-family: var(--f-script);
+        font-size: 3.6rem;
+        line-height: 1;
+        color: var(--g-l);
+        margin: 2px 0 0;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      }
+      .jhtxt .jm {
+        font-size: 1.02rem;
+        font-weight: 600;
+        color: var(--cr);
+        line-height: 1.2;
+      }
+      .jhtxt .jt {
+        font-family: var(--f-label);
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        color: var(--g-l);
+        margin-top: 6px;
+        font-weight: 700;
+      }
+      .venue {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--g-l);
+        margin-top: 24px;
+      }
+      .vaddr {
+        font-size: 1rem;
+        color: #ecd3a4;
+        margin: 6px auto 0;
+        max-width: 340px;
+      }
+      .acts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 18px;
+      }
+      .cdl {
+        font-style: italic;
+        font-size: 1.1rem;
+        color: #ecd3a4;
+        margin-top: 40px;
+      }
+      .cd {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 18px;
+        flex-wrap: nowrap;
+      }
+      .cd .cb {
+        width: 4.5rem;
+        height: 5rem;
+        border-radius: 22px;
+        background: rgba(30, 5, 12, 0.5);
+        border: 1.5px solid rgba(217, 160, 50, 0.6);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+      }
+      .cd .cb b {
+        font-weight: 600;
+        font-size: 1.7rem;
+        color: var(--g-l);
+        line-height: 1.1;
+      }
+      .cd .cb small {
+        font-family: var(--f-label);
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        color: #ecd3a4;
+        margin-top: 4px;
+      }
+
+      /* ---------- events ---------- */
+      .evs {
+        padding-top: 24px;
+        padding-bottom: 40px;
+      }
+      .evs .strip {
+        margin-bottom: 26px;
+      }
+      .evlist {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 34px;
+        padding: 26px 0 8px;
+      }
+      .ecard {
+        width: min(100%, 370px);
+        border-radius: 20px;
+        overflow: hidden;
+        background: rgba(34, 5, 12, 0.84);
+        border: 1px solid rgba(217, 160, 50, 0.75);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        text-align: center;
+      }
+      .ecard img.art {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .ecard .pn {
+        position: relative;
+        padding: 28px 22px 26px;
+      }
+      .ecard .pn::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border: 1px solid rgba(217, 160, 50, 0.5);
+        border-radius: 14px;
+        pointer-events: none;
+      }
+      .ecard h3 {
+        font-family: var(--f-script);
+        font-weight: 400;
+        font-size: 2.4rem;
+        line-height: 1.2;
+        color: var(--g-l);
+        -webkit-text-stroke: 0.3px var(--g-l);
+        margin-bottom: 6px;
+      }
+      .ecard dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 10px 14px;
+        text-align: left;
+        margin: 12px 0 2px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(217, 160, 50, 0.4);
+        font-size: 1.06rem;
+        font-weight: 600;
+        align-items: baseline;
+      }
+      .ecard dt {
+        font-family: var(--f-label);
+        font-size: 0.76rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--g);
+        font-weight: 700;
+      }
+      .ecard dd {
+        color: var(--cr);
+      }
+      .ecard .tr2 {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .ecard .tr2 + .tr2 {
+        margin-top: 3px;
+      }
+      .ecard .tr2 b {
+        color: var(--g-l);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .ecard .sw {
+        display: inline-block;
+        width: 1.1em;
+        height: 1.1em;
+        border-radius: 50%;
+        background: var(--c);
+        border: 1.5px solid rgba(248, 231, 198, 0.85);
+        margin-right: 0.5em;
+        vertical-align: -0.18em;
+      }
+      .ecard .acts {
+        margin-top: 18px;
+      }
+      .ecard .acts .gbtn {
+        padding: 8px 16px;
+        font-size: 0.95rem;
+      }
+
+      /* ---------- baraat ---------- */
+      .bar {
+        padding-top: 28px;
+        padding-bottom: 30px;
+      }
+      .bar .cimg {
+        width: min(70%, 300px);
+        margin-top: 18px;
+      }
+      .bnote {
+        margin: 18px auto 0;
+        max-width: 360px;
+        padding: 14px 20px;
+        border: 1px solid rgba(217, 160, 50, 0.7);
+        border-radius: 999px;
+        background: rgba(30, 5, 12, 0.45);
+        font-style: italic;
+        font-size: 1.15rem;
+        color: var(--cr);
+        line-height: 1.4;
+      }
+
+      /* ---------- rsvp + closing ---------- */
+      .rsv {
+        padding-top: 40px;
+        padding-bottom: 20px;
+      }
+      .rsv .mono {
+        width: min(62%, 250px);
+        margin-bottom: 4px;
+      }
+      .await {
+        font-family: var(--f-script);
+        font-size: 2.9rem;
+        color: var(--g-l);
+        line-height: 1.2;
+        margin: 10px 0 4px;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+      }
+      .names {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: 0.03em;
+        color: var(--cr);
+      }
+      .rbox {
+        width: min(100%, 380px);
+        margin: 22px auto 0;
+        padding: 24px 22px;
+        text-align: left;
+        background: rgba(30, 5, 12, 0.6);
+        border: 1px solid rgba(217, 160, 50, 0.65);
+        border-radius: 20px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      }
+      .rbox h5 {
+        font-family: var(--f-script);
+        font-weight: 400;
+        font-size: 2.9rem;
+        line-height: 1.15;
+        text-align: center;
+        color: var(--g-l);
+      }
+      .rbox .msub {
+        text-align: center;
+        font-style: italic;
+        color: #ecd3a4;
+        margin: 2px 0 12px;
+        font-size: 1.1rem;
+      }
+      .rbox label.t {
+        display: block;
+        font-weight: 700;
+        font-size: 1.08rem;
+        margin: 14px 0 6px;
+        color: var(--cr);
+      }
+      .rbox input[type="text"],
+      .rbox textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 1.1rem;
+        color: var(--mar-d);
+        background: #fbf0dc;
+        border: 1px solid rgba(217, 160, 50, 0.8);
+        border-radius: 10px;
+        padding: 11px 12px;
+        outline: 0;
+      }
+      .rbox textarea {
+        min-height: 96px;
+        resize: none;
+        overflow: hidden;
+      }
+      .rbox input:focus,
+      .rbox textarea:focus {
+        border-color: var(--g-l);
+        box-shadow: 0 0 0 3px rgba(240, 207, 134, 0.25);
+      }
+      .rbox .opts {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .rbox .opts button {
+        font: inherit;
+        font-size: 1.1rem;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 999px;
+        cursor: pointer;
+        border: 1px solid rgba(217, 160, 50, 0.85);
+        background: transparent;
+        color: var(--cr);
+      }
+      .rbox .opts button.on {
+        background: var(--g);
+        color: var(--mar-d);
+        border-color: var(--g);
+      }
+      .rbox .step {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .rbox .step button {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        border: 1px solid rgba(217, 160, 50, 0.85);
+        background: transparent;
+        color: var(--g-l);
+      }
+      .rbox .step b {
+        min-width: 26px;
+        text-align: center;
+        font-size: 1.3rem;
+        color: var(--cr);
+      }
+      .rbox .go {
+        width: 100%;
+        margin-top: 18px;
+        font: inherit;
+        font-weight: 700;
+        font-size: 1.15rem;
+        letter-spacing: 0.04em;
+        padding: 13px;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        background: var(--g);
+        color: var(--mar-d);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+      }
+      .rbox .hint {
+        text-align: center;
+        font-size: 0.95rem;
+        margin-top: 10px;
+        opacity: 0.85;
+      }
+
+      .assist {
+        margin: 44px auto 0;
+        max-width: 340px;
+      }
+      .assist .at {
+        font-family: var(--f-label);
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--g-l);
+        line-height: 1.6;
+      }
+      .assist .p {
+        margin-top: 16px;
+      }
+      .assist .p + .p {
+        padding-top: 14px;
+        border-top: 1px solid rgba(217, 160, 50, 0.3);
+      }
+      .assist .nm {
+        font-family: var(--f-name);
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: var(--cr);
+        line-height: 1.3;
+      }
+      .assist .tel a {
+        font-family: var(--f-label);
+        font-weight: 600;
+        font-size: 1.05rem;
+        letter-spacing: 0.14em;
+        color: var(--g-l);
+        text-decoration: none;
+      }
+
+      .welcome {
+        margin: 40px auto 0;
+        max-width: 360px;
+        font-style: italic;
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: var(--cr);
+      }
+      .dimg {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 18px auto 0;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+      }
+      .dtxt {
+        margin-top: 10px;
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--g-l);
+      }
+      footer {
+        padding: 22px 20px calc(30px + var(--sab));
+        text-align: center;
+        font-size: 0.85rem;
+        color: #ecd3a4;
+        background: #2a050c;
+      }
+
+      /* ---------- motion ---------- */
+      .rv {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 1s ease,
+          transform 1s ease;
+      }
+      .rv.on {
+        opacity: 1;
+        transform: none;
+      }
+      .lt.rv {
+        opacity: 1;
+        transform: none;
+      }
+      .lt .wd {
+        display: inline-block;
+        white-space: nowrap;
+      }
+      .lt .ch {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(1.1em);
+        transition:
+          opacity 0.55s ease,
+          transform 0.75s cubic-bezier(0.2, 0.9, 0.25, 1);
+        transition-delay: calc(var(--i) * var(--st, 24ms) + var(--d, 0ms));
+      }
+      .lt.on .ch {
+        opacity: 1;
+        transform: none;
+      }
+      .cimg.rv,
+      .ecard.rv {
+        transform: translateY(60px) scale(0.97);
+        transition:
+          opacity 0.9s ease,
+          transform 1s cubic-bezier(0.2, 0.9, 0.25, 1);
+      }
+      .cimg.rv.on,
+      .ecard.rv.on {
+        transform: none;
+      }
+      #petals {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 80;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition-duration: 0.01ms !important;
+          transition-delay: 0ms !important;
+          scroll-behavior: auto !important;
+        }
+        .lt .ch,
+        .rv {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        #petals {
+          display: none;
+        }
+      }
+      #music {
+        position: fixed;
+        right: 16px;
+        bottom: calc(16px + var(--sab));
+        z-index: 60;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 1.5px solid var(--gold);
+        background: rgba(255, 244, 226, 0.92);
+        color: var(--maroon);
+        cursor: pointer;
+        display: none;
+        place-items: center;
+        box-shadow: 0 4px 14px rgba(94, 26, 36, 0.25);
+      }
+      #music.show {
+        display: grid;
+      }
+      #music svg {
+        width: 22px;
+        height: 22px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #music .off {
+        display: none;
+      }
+      #music.muted .on {
+        display: none;
+      }
+      #music.muted .off {
+        display: block;
+      }
+
+      /* ===== v2 tweaks: matching opener + soft image fades ===== */
+      /* opener now shares the page's maroon + gold block-print look */
+      #opener {
+        background: radial-gradient(
+          ellipse 90% 70% at 50% 42%,
+          #7d2230 0%,
+          #5a0f1a 55%,
+          #2a050b 100%
+        );
+      }
+      #opener .bg {
+        background-image: url(images/main_background.png) !important;
+        background-size: 112% auto !important;
+        background-position: left top !important;
+        background-repeat: repeat-y !important;
+        opacity: 0.55;
+      }
+      #opener::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 70% 45% at 50% 54%,
+          rgba(240, 207, 134, 0.28),
+          transparent 70%
+        );
+      }
+      #opener .env-back {
+        box-shadow:
+          0 26px 60px rgba(0, 0, 0, 0.55),
+          0 0 0 1px rgba(217, 160, 50, 0.45);
+      }
+      .op-title {
+        color: var(--g-l);
+      }
+      .op-title .ot-n {
+        -webkit-text-stroke: 0.4px var(--g-l);
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+      }
+      .op-title .ot-a {
+        color: var(--g);
+      }
+      .op-title .ot-s {
+        color: #ecd3a4;
+      }
+      .opener-label {
+        color: var(--g-l);
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      }
+
+      /* hero: haveli fades out with a mask (no flat red band), page texture shows through */
+      .hero {
+        background: none;
+        isolation: isolate;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: url(images/haveli_at_dusk.png) 60% 0 / auto 64% no-repeat;
+        -webkit-mask-image: linear-gradient(
+          180deg,
+          #000 0%,
+          #000 34%,
+          transparent 62%
+        );
+        mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 62%);
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 62%;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 80% 60% at 50% 55%,
+          rgba(40, 5, 12, 0.38),
+          transparent 75%
+        );
+      }
+      .hero .wrap {
+        text-shadow: 0 1px 10px rgba(30, 4, 10, 0.55);
+      }
+
+      /* ganesha mantra: lighter, longer feather instead of a heavy red slab */
+      .mantra {
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(40, 5, 12, 0.5) 40%,
+          rgba(40, 5, 12, 0.68) 100%
+        );
+        padding-top: 56px;
+      }
+
+      /* ===== v3: text + elephant + popper animations ===== */
+      /* letters: blur-to-sharp as they rise */
+      .lt .ch { filter: blur(7px); transition-property: opacity, transform, filter; }
+      .lt.on .ch { filter: blur(0); }
+      /* names glow softly once revealed */
+      .gscript.on { animation: nameGlow 3.4s ease-in-out 1.4s infinite; }
+      @keyframes nameGlow {
+        0%, 100% { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); }
+        50% { text-shadow: 0 0 22px rgba(240, 207, 134, 0.6), 0 2px 12px rgba(0, 0, 0, 0.5); }
+      }
+      /* wedding date pops in at the gate */
+      .jhtxt .jd, .jhtxt .jm, .jhtxt .jt { opacity: 0; }
+      .jhtxt.on .jd { animation: datePop 1.1s cubic-bezier(0.2, 1.5, 0.3, 1) 0.5s both; }
+      .jhtxt.on .jm { animation: dateRise 0.9s ease 0.9s both; }
+      .jhtxt.on .jt { animation: dateRise 0.9s ease 1.15s both; }
+      @keyframes datePop {
+        0% { opacity: 0; transform: scale(0.2); filter: blur(8px); }
+        100% { opacity: 1; transform: none; filter: blur(0); }
+      }
+      @keyframes dateRise {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: none; }
+      }
+
+      /* elephants walk in from the left and right and meet in the middle */
+      .cimg.elephants { background-image: none; position: relative; overflow: hidden; }
+      .cimg.elephants.rv { transform: none; transition: opacity 0.5s ease; }
+      .eh {
+        position: absolute;
+        inset: 0;
+        background: url(images/elephants.png) 50% 50% / 119.05% auto no-repeat;
+        transition: translate 3s cubic-bezier(0.22, 0.8, 0.3, 1);
+      }
+      .eh.l { clip-path: inset(0 49.7% 0 0); translate: -112% 0; }
+      .eh.r { clip-path: inset(0 0 0 49.7%); translate: 112% 0; }
+      .cimg.elephants.on .eh { translate: 0 0; animation: ehWalk 0.8s ease-in-out 4; }
+      .cimg.elephants.on .eh.r { animation-delay: 0.15s; }
+      @keyframes ehWalk {
+        50% { transform: translateY(-5px) rotate(0.5deg); }
+      }
+
+      /* party-popper canvas */
+      #pop { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; }
+    </style>
+  </head>
+
+  <body class="locked">
+    <!-- ========== 0. OPENER ========== -->
+    <div id="opener" role="dialog" aria-label="Invitation">
+      <div class="bg" data-img="images/01-envelope-scene"></div>
+      <div class="env-wrap" id="envWrap">
+        <div class="env">
+          <div class="env-back" data-slot="images/env-back"></div>
+          <div class="env-card" data-slot="images/env-card">
+            <span class="dev" data-t="shubh"></span>
+            <span class="ec-n" id="ecBride"></span>
+            <span class="ec-a">&amp;</span>
+            <span class="ec-n" id="ecGroom"></span>
+            <span class="ec-s">Wedding Invitation</span>
+          </div>
+          <div class="env-front">
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M3.5 44 L50 65.5 L96.5 44 L96.5 96.5 L3.5 96.5 Z"
+                fill="none"
+                stroke="#B38A3F"
+                stroke-width="1.3"
+                vector-effect="non-scaling-stroke"
+              />
+              <path
+                d="M0 40 L50 62 L100 40"
+                fill="none"
+                stroke="rgba(120,70,40,.35)"
+                stroke-width="1"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            <img class="corner l" src="images/env-corner.webp" alt="" />
+            <img class="corner r" src="images/env-corner.webp" alt="" />
+          </div>
+          <div class="flap">
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M3.5 0 L3.5 62 L50 92 L96.5 62 L96.5 0"
+                fill="none"
+                stroke="#B38A3F"
+                stroke-width="1.3"
+                vector-effect="non-scaling-stroke"
+              />
+              <path
+                d="M0 64.5 L50 100 L100 64.5"
+                fill="none"
+                stroke="rgba(120,70,40,.4)"
+                stroke-width="1"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+          </div>
+          <button
+            class="seal"
+            id="seal"
+            data-slot="images/env-seal"
+            aria-label="Open invitation"
+          >
+            <span id="sealTxt"></span>
+          </button>
+        </div>
+      </div>
+      <div class="op-title" id="opTitle">
+        <span class="ot-n" id="otB"></span><span class="ot-a">&amp;</span
+        ><span class="ot-n" id="otG"></span>
+        <span class="ot-s">Wedding Invitation</span>
+      </div>
+      <p class="opener-label" id="openerLabel" data-t="tapSeal"></p>
+    </div>
+
+    <canvas id="petals" aria-hidden="true"></canvas>
+
+    <main class="page">
+      <!-- ========== PAGE 1 · GANESHA ========== -->
+      <section class="sec pg ganesha" id="p1">
+        <div class="bg" data-img="images/02-ganesha" data-par="12"></div>
+        <div class="in"><p class="shri rv">॥ श्री गणेशाय नमः ॥</p></div>
+        <div class="in mantra">
+          <p class="dev rv">
+            वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br />निर्विघ्नं कुरु मे देव
+            सर्वकार्येषु सर्वदा ॥
+          </p>
+          <p class="tr rv">
+            Vakratunda Mahakaya Suryakoti Samaprabha<br />Nirvighnam Kuru Me
+            Deva Sarva-Karyeshu Sarvada
+          </p>
+          <p class="swipe rv" aria-hidden="true">⌄</p>
+        </div>
+      </section>
+
+      <!-- ========== HERO · HAVELI + INVITE ========== -->
+      <section class="s hero" id="p2">
+        <div class="wrap">
+          <p class="glabel rv">With the blessings of</p>
+          <p class="gfam rv" id="fam"></p>
+          <p class="gsub rv">invite you with joy to the wedding of</p>
+          <svg class="orn rv" viewBox="0 0 120 14" aria-hidden="true">
+            <path d="M2 7h44M74 7h44" stroke="#D9A032" />
+            <circle cx="60" cy="7" r="4" fill="none" stroke="#D9A032" />
+            <circle cx="60" cy="7" r="1.4" fill="#D9A032" />
+          </svg>
+          <h2 class="gscript rv" id="gName"></h2>
+          <p class="parents rv"><span>Son of</span> <b id="gPar"></b></p>
+          <p class="gand rv">&amp;</p>
+          <h2 class="gscript rv" id="bName"></h2>
+          <p class="parents rv"><span>Daughter of</span> <b id="bPar"></b></p>
+        </div>
+      </section>
+
+      <!-- ========== ELEPHANTS ========== -->
+      <section class="s elep">
+        <div
+          class="cimg elephants rv"
+          role="img"
+          aria-label="Decorated royal elephants"
+        >
+          <i class="eh l"></i><i class="eh r"></i>
+        </div>
+        <p class="ghead rv" id="inviteLine"></p>
+      </section>
+
+      <!-- ========== JHAROKHA · WEDDING DETAILS ========== -->
+      <section class="s jhs" id="p3">
+        <div class="jh">
+          <div
+            class="cimg jharoka rv"
+            role="img"
+            aria-label="Palace window"
+          ></div>
+          <div class="jhtxt rv">
+            <p class="glabel">The Wedding</p>
+            <p class="jd" id="jDay"></p>
+            <p class="jm" id="jMonth"></p>
+            <p class="jt" id="jTime"></p>
+          </div>
+        </div>
+        <p class="venue rv" id="venueName"></p>
+        <p class="vaddr rv" id="venueAddr"></p>
+        <div class="acts rv">
+          <a
+            class="gbtn solid"
+            id="mapMain"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Location</a
+          >
+          <a class="gbtn" id="gcalMain" target="_blank" rel="noopener"
+            >Add to Calendar</a
+          >
+        </div>
+        <p class="cdl rv">Counting down to the big day</p>
+        <div class="cd rv">
+          <div class="cb"><b id="cdD">00</b><small>Days</small></div>
+          <div class="cb"><b id="cdH">00</b><small>Hours</small></div>
+          <div class="cb"><b id="cdM">00</b><small>Minutes</small></div>
+          <div class="cb"><b id="cdS">00</b><small>Seconds</small></div>
+        </div>
+      </section>
+
+      <!-- ========== CELEBRATIONS ========== -->
+      <section class="s evs" id="p4">
+        <div class="cimg strip rv" role="img" aria-label=""></div>
+        <p class="glabel rv">Celebrations</p>
+        <h2 class="ghead rv" style="font-size: 2.1rem; margin-top: 6px">
+          Join us for
+        </h2>
+        <div class="evlist" id="evlist"></div>
+        <div class="cimg strip rv" role="img" aria-label=""></div>
+      </section>
+
+      <!-- ========== BARAAT ========== -->
+      <section class="s bar" id="p5">
+        <p class="glabel rv">The Baraat</p>
+        <div
+          class="cimg ghodi rv"
+          role="img"
+          aria-label="Decorated wedding mare"
+        ></div>
+        <p class="bnote rv" id="baraat"></p>
+      </section>
+
+      <!-- ========== RSVP + CLOSING ========== -->
+      <section class="s rsv" id="p6">
+        <div
+          class="cimg mono rv"
+          role="img"
+          aria-label="P and A monogram"
+        ></div>
+        <p class="await rv">We await you</p>
+        <p class="names rv">
+          <span id="n1"></span> &nbsp;&amp;&nbsp; <span id="n2"></span>
+        </p>
+        <p class="ghead rv" id="closing" style="font-size: 1.2rem"></p>
+
+        <div class="rbox rv" id="rsvpForm">
+          <form id="rf" autocomplete="off">
+            <h5>RSVP</h5>
+            <div class="msub">We would be honoured to celebrate with you.</div>
+            <label class="t" for="rn">Your name</label>
+            <input type="text" id="rn" required />
+            <label class="t">Will you be attending?</label>
+            <div class="opts">
+              <button type="button" data-a="yes" class="on">
+                Accept with pleasure
+              </button>
+              <button type="button" data-a="no">Decline with regret</button>
+            </div>
+            <label class="t">Number of guests attending</label>
+            <div class="step">
+              <button type="button" id="gm" aria-label="Less">&minus;</button
+              ><b id="gn">1</b
+              ><button type="button" id="gp" aria-label="More">+</button>
+            </div>
+            <label class="t" for="rm"
+              >A message for the couple (optional)</label
+            >
+            <textarea id="rm"></textarea>
+            <button class="go" type="submit">Send on WhatsApp</button>
+            <div class="hint" id="rhint">
+              This opens WhatsApp with your reply ready to send.
+            </div>
+          </form>
+        </div>
+
+        <div class="assist">
+          <svg class="orn rv" viewBox="0 0 120 14" aria-hidden="true">
+            <path d="M2 7h44M74 7h44" stroke="#D9A032" />
+            <circle cx="60" cy="7" r="4" fill="none" stroke="#D9A032" />
+            <circle cx="60" cy="7" r="1.4" fill="#D9A032" />
+          </svg>
+          <p class="at rv">For Assistance &amp; Coordination</p>
+          <div id="contacts"></div>
+        </div>
+
+        <p class="welcome rv" id="welcome"></p>
+        <img
+          class="dimg rv"
+          src="images/diyas.png"
+          alt=""
+          width="2000"
+          height="666"
+        />
+        <p class="dtxt dev rv">॥ शुभ विवाह ॥</p>
+      </section>
+
+      <footer>Invitation crafted with love</footer>
+    </main>
+
+    <button id="music" class="muted" aria-label="Toggle music" title="Music">
+      <svg class="on" viewBox="0 0 24 24">
+        <path d="M9 18V5l11-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="17" cy="16" r="3" />
+      </svg>
+      <svg class="off" viewBox="0 0 24 24">
+        <path d="M9 18V5l11-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="17" cy="16" r="3" />
+        <path d="M3 3l18 18" />
+      </svg>
+    </button>
+
+    <script>
+      /* =====================================================================
+         CONFIG - groom side invitation. Anything left in [brackets] shows as a
+         dashed placeholder until you fill it in.
+         ===================================================================== */
+      const CONFIG = {
+        groomName: "Pranshu",
+        brideName: "Akshita",
+        groomParents: "Smt. Mainsh Saini & Shri. Sachin Saini",
+        brideParents: "Smt. Anita Gupta & Shri. Narindar Gupta",
+        familyNames: "Saini & Gupta families",
+
+        mainDate: "18 January 2027",
+        mainDay: "Monday",
+        mainTime: "8:00 PM",
+        mainStartISO: "2027-01-18T20:00:00+05:30",
+        mainEndISO: "2027-01-18T23:00:00+05:30",
+        venueName: "Vedanta Farms – Hall Nayaab",
+        venueAddr:
+          "27 Km Akshardham, Delhi-Hapur By Pass Road, Delhi - Meerut Expy, near AKG College, Adhyatmik Nagar, Delhi, Ghaziabad, Uttar Pradesh 201015",
+        mapsLink:
+          "https://www.google.com/maps/place/Vedanta+Farms+Ghaziabad/data=!4m2!3m1!1s0x390cf2423ce756dd:0xba4460ec3bcb99b9",
+
+        inviteLine: "Join us as we celebrate the beginning of forever.",
+        baraat:
+          "Baraat will depart from Radisson BLU and proceed to the wedding venue.",
+        closingLine:
+          "Your presence and blessings will make our celebration truly special.",
+        welcome:
+          "With love and happiness, the Saini family warmly welcomes you to be part of this joyous celebration and bless the couple on their new beginning.",
+
+        /* WhatsApp number that receives RSVPs (digits, with or without +91) */
+        rsvp: "+91 9810983981",
+
+        /* Assistance & coordination - fill in the groom side contacts */
+        contacts: [
+          { name: "Sachin Saini", phone: "+91 9810983981" },
+          { name: "Chetan Saini", phone: "+91 9312231299" },
+          { name: "Har Narain Saini", phone: "+91 8700779473" },
+        ],
+
+        events: [
+          {
+            img: "images/art_engage.png",
+            name: "Lagan Sagai & Engagement",
+            date: "Thursday, 14 January 2027",
+            times: [
+              ["Lagan Sagai", "5:00 PM"],
+              ["Engagement", "8:00 PM"],
+              ["Dinner", "9:00 PM"],
+            ],
+            venue:
+              "The Vione, Akshardham – Gate No. 7, CWG Stadium, Akshardham Road, Commonwealth Games Village, New Delhi – 110092",
+            mapsLink:
+              "https://www.google.com/maps/search/?api=1&query=Vione+Hall+02+Gate+7+CWG+Stadium+Akshardham+Road+New+Delhi+110092",
+            startISO: "2027-01-14T17:00:00+05:30",
+            endISO: "2027-01-14T22:00:00+05:30",
+          },
+          {
+            img: "images/art_haldi.png",
+            name: "Phoolon ki Haldi",
+            date: "Sunday, 17 January 2027",
+            times: [
+              ["Phoolon ki Haldi", "12:00 PM"],
+              ["Lunch", "1:00 PM"],
+            ],
+            venue:
+              "Radisson Blu Towers, Hall - Adhyay, 11, Sector 14, Kaushambi, Ghaziabad, Uttar Pradesh – 201010",
+            mapsLink:
+              "https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Towers+Kaushambi+Ghaziabad+201010",
+            dress: "Yellow",
+            dressColor: "#F2C200",
+            startISO: "2027-01-17T12:00:00+05:30",
+            endISO: "2027-01-17T14:30:00+05:30",
+          },
+          {
+            img: "images/art_mehndi.png",
+            name: "Mehendi & Sufi Night",
+            date: "Sunday, 17 January 2027",
+            times: [
+              ["Mehendi & Sufi Night", "7:00 PM"],
+              ["Dinner", "9:00 PM"],
+            ],
+            venue:
+              "Radisson Blu Towers, Hall - Pariney, 11, Sector 14, Kaushambi, Ghaziabad, Uttar Pradesh – 201010",
+            mapsLink:
+              "https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Towers+Kaushambi+Ghaziabad+201010",
+            dress: "Green",
+            dressColor: "#4F8A3C",
+            startISO: "2027-01-17T19:00:00+05:30",
+            endISO: "2027-01-17T22:30:00+05:30",
+          },
+          {
+            img: "images/art_wedding.png",
+            name: "Wedding Ceremony",
+            date: "Monday, 18 January 2027",
+            times: [["Wedding", "8:00 PM"]],
+            venue:
+              "Vedanta Farms – Hall Nayaab, 27 Km Akshardham, Delhi-Hapur By Pass Road, Delhi - Meerut Expy, near AKG College, Adhyatmik Nagar, Ghaziabad, Uttar Pradesh 201015",
+            mapsLink:
+              "https://www.google.com/maps/place/Vedanta+Farms+Ghaziabad/data=!4m2!3m1!1s0x390cf2423ce756dd:0xba4460ec3bcb99b9",
+            startISO: "2027-01-18T20:00:00+05:30",
+            endISO: "2027-01-18T23:00:00+05:30",
+          },
+        ],
+      };
+
+      const T = {
+        tapSeal: "Tap the seal to open",
+        shubh: "॥ शुभ विवाह ॥",
+      };
+
+      /* ------------------------------ helpers ------------------------------ */
+      const $ = (s, r = document) => r.querySelector(s),
+        $$ = (s, r = document) => [...r.querySelectorAll(s)];
+      const EXTS = ["webp", "jpg", "png", "jpeg"];
+      const isPH = (s) => /\[[^\]]+\]/.test(s);
+      const isURL = (s) => /^https?:\/\//i.test(s);
+      function put(el, str) {
+        el.textContent = str;
+        if (isPH(str)) el.classList.add("ph");
+      }
+      const initial = (n) => {
+        n = (n || "").trim();
+        return (n[0] === "[" ? n[1] : n[0] || "").toUpperCase();
+      };
+      const gcal = (o) => {
+        const q = new URLSearchParams({
+          action: "TEMPLATE",
+          text: o.text,
+          location: o.location || "",
+          details: o.details || "",
+        });
+        const f = (iso) => iso.replace(/[-:]/g, "").replace(/\+.*$/, "");
+        if (o.start) q.set("dates", `${f(o.start)}/${f(o.end || o.start)}`);
+        q.set("ctz", "Asia/Kolkata");
+        return "https://calendar.google.com/calendar/render?" + q;
+      };
+
+      $$("[data-t]").forEach((el) => (el.textContent = T[el.dataset.t]));
+      const C = CONFIG;
+      document.title = `${C.groomName} & ${C.brideName} | Wedding Invitation`;
+
+      /* opener: groom first */
+      const gi = initial(C.groomName),
+        bi = initial(C.brideName);
+      $("#sealTxt").innerHTML = `${gi}<i>&amp;</i>${bi}`;
+      put($("#ecBride"), C.groomName);
+      put($("#ecGroom"), C.brideName);
+      put($("#otB"), C.groomName);
+      put($("#otG"), C.brideName);
+
+      /* ------------------------------ fill text ------------------------------ */
+      put($("#fam"), C.familyNames);
+      put($("#gName"), C.groomName);
+      put($("#bName"), C.brideName);
+      put($("#gPar"), C.groomParents);
+      put($("#bPar"), C.brideParents);
+      put($("#inviteLine"), C.inviteLine);
+      put($("#venueName"), C.venueName);
+      put($("#venueAddr"), C.venueAddr);
+      put($("#baraat"), C.baraat);
+      put($("#n1"), C.groomName);
+      put($("#n2"), C.brideName);
+      put($("#closing"), C.closingLine);
+      put($("#welcome"), C.welcome);
+      {
+        const [d, ...rest] = C.mainDate.split(" ");
+        put($("#jDay"), d);
+        put($("#jMonth"), rest.join(" "));
+        put($("#jTime"), `${C.mainDay} · ${C.mainTime}`.toUpperCase());
+      }
+      $("#mapMain").href = C.mapsLink;
+      $("#gcalMain").href = gcal({
+        text: `Wedding of ${C.groomName} & ${C.brideName}`,
+        location: `${C.venueName}, ${C.venueAddr}`,
+        details: `${C.mainDay} ${C.mainDate} ${C.mainTime}`,
+        start: C.mainStartISO,
+        end: C.mainEndISO,
+      });
+
+      /* contacts */
+      C.contacts.forEach((c) => {
+        const d = document.createElement("div");
+        d.className = "p rv";
+        d.innerHTML = `<div class="nm"></div><div class="tel"><a></a></div>`;
+        put($(".nm", d), c.name);
+        const a = $("a", d);
+        put(a, c.phone);
+        const digits = c.phone.replace(/\D/g, "");
+        if (digits.length >= 10)
+          a.href = "tel:+" + (digits.length === 10 ? "91" + digits : digits);
+        $("#contacts").appendChild(d);
+      });
+
+      /* ------------------------------ events ------------------------------ */
+      C.events.forEach((ev) => {
+        const card = document.createElement("article");
+        card.className = "ecard rv";
+        const times = ev.times
+          .map(([n, t]) =>
+            ev.times.length > 1
+              ? `<div class="tr2"><span>${n}</span><b>${t}</b></div>`
+              : `<div>${t}</div>`,
+          )
+          .join("");
+        card.innerHTML = `${ev.img ? `<img class="art" src="${ev.img}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+          <div class="pn"><h3></h3>
+          <dl><dt>Date</dt><dd class="d"></dd><dt>Time</dt><dd>${times}</dd><dt>Venue</dt><dd class="v"></dd>
+          ${ev.dress ? `<dt>Dress code</dt><dd><i class="sw" style="--c:${ev.dressColor || "#ccc"}"></i><span class="x"></span></dd>` : ""}</dl>
+          <div class="acts"><a class="gbtn" target="_blank" rel="noopener" href="${isURL(ev.mapsLink) ? ev.mapsLink : "#"}">Location</a>
+          <a class="gbtn" target="_blank" rel="noopener" href="${gcal({ text: `${ev.name} — ${C.groomName} & ${C.brideName}`, location: ev.venue, details: `${ev.date} · ` + ev.times.map((x) => x.join(" ")).join(", "), start: ev.startISO, end: ev.endISO })}">Add to calendar</a></div></div>`;
+        put($("h3", card), ev.name);
+        put($(".d", card), ev.date);
+        put($(".v", card), ev.venue);
+        if (ev.dress) put($(".x", card), ev.dress);
+        $("#evlist").appendChild(card);
+      });
+
+      /* ------------------------------ RSVP (inline form -> WhatsApp) ------------------------------ */
+      (function () {
+        let att = "yes",
+          n = 1;
+        const form = $("#rf"),
+          ta = $("#rm");
+        ta.addEventListener("input", () => {
+          ta.style.height = "auto";
+          ta.style.height = ta.scrollHeight + "px";
+        });
+        $$(".opts button", form).forEach((b) =>
+          b.addEventListener("click", () => {
+            att = b.dataset.a;
+            $$(".opts button", form).forEach((x) =>
+              x.classList.toggle("on", x === b),
+            );
+          }),
+        );
+        $("#gm").addEventListener(
+          "click",
+          () => ($("#gn").textContent = n = Math.max(1, n - 1)),
+        );
+        $("#gp").addEventListener(
+          "click",
+          () => ($("#gn").textContent = n = Math.min(20, n + 1)),
+        );
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          let num = String(C.rsvp).replace(/\D/g, "");
+          if (num.length < 10) {
+            $("#rhint").textContent =
+              "RSVP number is not set yet - please add it in CONFIG.";
+            return;
+          }
+          if (num.length === 10) num = "91" + num;
+          const nm = $("#rn").value.trim(),
+            msg = ta.value.trim();
+          const text =
+            `Namaste 🙏\nRSVP for the wedding of ${C.groomName} & ${C.brideName} 💍\n\n` +
+            `Name: ${nm}\nAttending: ${att === "yes" ? "Yes, with pleasure ✅" : "No, with regret"}\n` +
+            `Guests: ${att === "yes" ? n : 0}` +
+            (msg ? `\nMessage: ${msg}` : "");
+          const url =
+            "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
+          if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))
+            location.href = url;
+          else window.open(url, "_blank");
+        });
+      })();
+
+      /* ------------------------------ image loader ------------------------------ */
+      function findImage(base, done) {
+        let i = 0;
+        (function next() {
+          if (i >= EXTS.length) return done(null);
+          const url = `${base}.${EXTS[i++]}`,
+            im = new Image();
+          im.onload = () => done(url);
+          im.onerror = next;
+          im.src = url;
+        })();
+      }
+      $$(".bg[data-img]").forEach((el) =>
+        findImage(el.dataset.img, (url) => {
+          if (url) el.style.backgroundImage = `url("${url}")`;
+        }),
+      );
+      $$("[data-slot]").forEach((el) =>
+        findImage(el.dataset.slot, (url) => {
+          if (url) el.style.backgroundImage = `url("${url}")`;
+        }),
+      );
+
+      /* ------------------------------ music (starts on seal tap) ------------------------------ */
+      const bgm = new Audio();
+      bgm.loop = true;
+      bgm.preload = "auto";
+      bgm.volume = 0.7;
+      const SONGS = ["audio/music.mp3", "song.mp3", "audio/song.mp3"];
+      let songIdx = 0,
+        songOK = true;
+      const mbtn = $("#music");
+      function loadSong() {
+        if (songIdx >= SONGS.length) {
+          songOK = false;
+          mbtn.remove();
+          return;
+        }
+        bgm.src = SONGS[songIdx++];
+        bgm.load();
+      }
+      bgm.addEventListener("error", loadSong);
+      loadSong();
+      function startMusic() {
+        if (!songOK) return;
+        const pr = bgm.play();
+        mbtn.classList.add("show");
+        if (pr && pr.then)
+          pr.then(() => mbtn.classList.remove("muted")).catch(() => {});
+      }
+      mbtn.addEventListener("click", () => {
+        if (bgm.paused) {
+          bgm
+            .play()
+            .then(() => mbtn.classList.remove("muted"))
+            .catch(() => {});
+        } else {
+          bgm.pause();
+          mbtn.classList.add("muted");
+        }
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) bgm.pause();
+        else if (
+          songOK &&
+          !mbtn.classList.contains("muted") &&
+          !document.getElementById("opener")
+        )
+          bgm.play().catch(() => {});
+      });
+
+      /* ------------------------------ opener sequence ------------------------------ */
+      const opener = $("#opener"),
+        wrap = $("#envWrap"),
+        olabel = $("#openerLabel");
+      let opened = false;
+      $("#seal").addEventListener("click", () => {
+        if (opened) return;
+        opened = true;
+        startMusic(); // must run inside the tap so the browser allows sound
+        olabel.classList.add("hide");
+        $("#opTitle").classList.add("hide");
+        wrap.classList.add("crack"); // 0      seal cracks
+        setTimeout(() => wrap.classList.add("open"), 600); // 600    flap opens
+        setTimeout(() => wrap.classList.add("slide"), 1900); // 1900   card slides up out of the envelope
+        setTimeout(() => wrap.classList.add("out"), 3200); // 3200   card comes forward
+        setTimeout(() => {
+          // 4400   fade into page 1
+          armReveals();
+          opener.classList.add("gone");
+          document.body.classList.remove("locked");
+          window.scrollTo(0, 0);
+          setTimeout(() => opener.remove(), 1100);
+        }, 4400);
+      });
+
+      /* ------------------------------ reveals ------------------------------ */
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* headline text -> letters (each letter rises from below). Devanagari is split per word */
+      (function () {
+        const sel =
+          ".shri,.mantra .dev,.mantra .tr,.glabel,.gfam,.gsub,.gscript,.gand,.parents,.ghead,.venue,.await,.names,.ecard h3,.dtxt";
+        const DEV = /[ऀ-ॿ]/;
+        $$(sel).forEach((el) => {
+          if (el.classList.contains("lt")) return;
+          let i = 0;
+          (function walk(node) {
+            [...node.childNodes].forEach((n) => {
+              if (n.nodeType === 3) {
+                const frag = document.createDocumentFragment();
+                n.textContent
+                  .replace(/\s+/g, " ")
+                  .split(/( )/)
+                  .forEach((w) => {
+                    if (!w) return;
+                    if (w === " ")
+                      return frag.appendChild(document.createTextNode(" "));
+                    const ws = document.createElement("span");
+                    ws.className = "wd";
+                    (DEV.test(w) ? [w] : Array.from(w)).forEach((c) => {
+                      const ch = document.createElement("span");
+                      ch.className = "ch";
+                      ch.style.setProperty("--i", i++);
+                      ch.textContent = c;
+                      ws.appendChild(ch);
+                    });
+                    frag.appendChild(ws);
+                  });
+                n.parentNode.replaceChild(frag, n);
+              } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
+            });
+          })(el);
+          el.classList.add("lt");
+          el.style.setProperty(
+            "--st",
+            Math.max(8, Math.min(30, 1300 / Math.max(i, 1))) + "ms",
+          );
+          if (!el.closest(".rv")) el.classList.add("rv");
+        });
+      })();
+
+      let revealsArmed = false;
+      function armReveals() {
+        if (revealsArmed) return;
+        revealsArmed = true;
+        if (reduce || !("IntersectionObserver" in window)) {
+          $$(".rv,.lt").forEach((el) => el.classList.add("on"));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (es) => {
+            let k = 0;
+            es.forEach((x) => {
+              if (!x.isIntersecting) return;
+              const el = x.target;
+              if (el.classList.contains("lt"))
+                el.style.setProperty("--d", k * 170 + "ms");
+              else el.style.transitionDelay = k * 180 + "ms";
+              k++;
+              el.classList.add("on");
+              io.unobserve(el);
+            });
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -6% 0px" },
+        );
+        $$(".rv,.lt").forEach((el) => io.observe(el));
+      }
+      if (reduce) armReveals();
+
+      /* falling gold petals */
+      if (!reduce) {
+        (function () {
+          const c = $("#petals"),
+            x = c.getContext("2d"),
+            dpr = Math.min(2, devicePixelRatio || 1);
+          let W, H;
+          const rs = () => {
+            W = innerWidth;
+            H = innerHeight;
+            c.width = W * dpr;
+            c.height = H * dpr;
+            x.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+          rs();
+          addEventListener("resize", rs);
+          const cols = [
+            "#E8A317",
+            "#F7B733",
+            "#D9A032",
+            "#F0CF86",
+            "#B4382F",
+            "#E6A2B3",
+            "#FFE9B0",
+          ];
+          const mk = (init) => ({
+            x: Math.random() * W,
+            y: init ? Math.random() * H : -20,
+            s: 5 + Math.random() * 8,
+            v: 0.35 + Math.random() * 0.8,
+            sw: 0.4 + Math.random() * 1.2,
+            ph: Math.random() * 6.3,
+            r: Math.random() * 6.3,
+            vr: (Math.random() - 0.5) * 0.03,
+            c: cols[(Math.random() * cols.length) | 0],
+            a: 0.5 + Math.random() * 0.4,
+          });
+          const P = Array.from({ length: 30 }, () => mk(true));
+          (function f() {
+            x.clearRect(0, 0, W, H);
+            P.forEach((p, i) => {
+              p.y += p.v;
+              p.ph += 0.015;
+              p.x += Math.sin(p.ph) * p.sw * 0.5;
+              p.r += p.vr;
+              if (p.y > H + 20 || p.x < -30 || p.x > W + 30) {
+                P[i] = mk(false);
+                return;
+              }
+              x.save();
+              x.translate(p.x, p.y);
+              x.rotate(p.r);
+              x.globalAlpha = p.a;
+              x.fillStyle = p.c;
+              x.beginPath();
+              x.ellipse(
+                0,
+                0,
+                p.s,
+                p.s * 0.5 * (0.5 + 0.5 * Math.abs(Math.cos(p.ph))),
+                0,
+                0,
+                7,
+              );
+              x.fill();
+              x.restore();
+            });
+            requestAnimationFrame(f);
+          })();
+        })();
+      }
+
+      /* ---------- party popper at the gate (center, left, right, bottom) ---------- */
+      (function () {
+        if (reduce) return;
+        const jh = $(".jh");
+        if (!jh || !("IntersectionObserver" in window)) return;
+        const c = document.createElement("canvas");
+        c.id = "pop";
+        c.setAttribute("aria-hidden", "true");
+        document.body.appendChild(c);
+        const x = c.getContext("2d"),
+          dpr = Math.min(2, devicePixelRatio || 1);
+        let W, H, P = [], run = false;
+        const rs = () => {
+          W = innerWidth;
+          H = innerHeight;
+          c.width = W * dpr;
+          c.height = H * dpr;
+          x.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        rs();
+        addEventListener("resize", rs);
+        const cols = ["#F0CF86", "#D9A032", "#E8A317", "#FFE9B0", "#B4382F", "#E6A2B3", "#F8E7C6", "#6b8f5a"];
+        function burst(ox, oy, ang, spread, n, pw) {
+          for (let i = 0; i < n; i++) {
+            const a = ang + (Math.random() - 0.5) * spread,
+              v = pw * (0.45 + Math.random() * 0.7);
+            P.push({
+              x: ox, y: oy,
+              vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+              w: 5 + Math.random() * 6, h: 3 + Math.random() * 5,
+              r: Math.random() * 6.3, vr: (Math.random() - 0.5) * 0.4,
+              wob: Math.random() * 6.3,
+              c: cols[(Math.random() * cols.length) | 0],
+              round: Math.random() < 0.25,
+              t: 0, life: 110 + Math.random() * 70,
+            });
+          }
+          if (!run) { run = true; requestAnimationFrame(loop); }
+        }
+        function loop() {
+          x.clearRect(0, 0, W, H);
+          P = P.filter((p) => p.t < p.life);
+          P.forEach((p) => {
+            p.t++;
+            p.vx *= 0.985;
+            p.vy = p.vy * 0.985 + 0.22;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.r += p.vr;
+            p.wob += 0.2;
+            x.save();
+            x.globalAlpha = Math.min(1, (p.life - p.t) / 40);
+            x.translate(p.x, p.y);
+            x.rotate(p.r);
+            x.scale(1, Math.cos(p.wob));
+            x.fillStyle = p.c;
+            if (p.round) { x.beginPath(); x.arc(0, 0, p.h * 0.7, 0, 7); x.fill(); }
+            else x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            x.restore();
+          });
+          if (P.length) requestAnimationFrame(loop);
+          else { run = false; x.clearRect(0, 0, W, H); }
+        }
+        function fire() {
+          const r = ($(".jhtxt") || jh).getBoundingClientRect(),
+            cx = r.left + r.width / 2,
+            cy = r.top + r.height / 2,
+            UP = -Math.PI / 2;
+          burst(cx, cy, 0, Math.PI * 2, 70, 10);
+          setTimeout(() => {
+            burst(0, H * 0.72, UP + 0.6, 0.7, 70, 18);
+            burst(W, H * 0.72, UP - 0.6, 0.7, 70, 18);
+          }, 180);
+          setTimeout(() => burst(W / 2, H + 10, UP, 1.3, 90, 20), 360);
+          setTimeout(() => {
+            burst(0, H * 0.72, UP + 0.6, 0.7, 40, 16);
+            burst(W, H * 0.72, UP - 0.6, 0.7, 40, 16);
+            burst(cx, cy, 0, Math.PI * 2, 40, 8);
+          }, 900);
+        }
+        let armed = true;
+        new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.intersectionRatio >= 0.55 && armed) {
+                armed = false;
+                setTimeout(fire, 700);
+              } else if (e.intersectionRatio === 0) armed = true;
+            }),
+          { threshold: [0, 0.55] },
+        ).observe(jh);
+      })();
+
+      /* ---------- countdown ---------- */
+      (function () {
+        const TARGET = new Date(C.mainStartISO).getTime(),
+          pad = (v) => String(v).padStart(2, "0");
+        const tick = () => {
+          const r = Math.max(0, Math.floor((TARGET - Date.now()) / 1000));
+          $("#cdD").textContent = pad(Math.floor(r / 86400));
+          $("#cdH").textContent = pad(Math.floor((r % 86400) / 3600));
+          $("#cdM").textContent = pad(Math.floor((r % 3600) / 60));
+          $("#cdS").textContent = pad(r % 60);
+        };
+        tick();
+        setInterval(tick, 1000);
+      })();
+    </script>
+  </body>
+</html>
